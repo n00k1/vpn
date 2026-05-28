@@ -1,0 +1,201 @@
+{
+    "dns": {
+        "servers": [
+            "1.1.1.1",
+            "1.0.0.1"
+        ]
+    },
+    "inbounds": [
+        {
+            "listen": "127.0.0.1",
+            "port": 10808,
+            "protocol": "socks",
+            "settings": {
+                "udp": true
+            },
+            "sniffing": {
+                "destOverride": [
+                    "http",
+                    "tls",
+                    "quic"
+                ],
+                "enabled": true
+            },
+            "tag": "socks"
+        },
+        {
+            "listen": "127.0.0.1",
+            "port": 10809,
+            "protocol": "http",
+            "sniffing": {
+                "destOverride": [
+                    "http",
+                    "tls",
+                    "quic"
+                ],
+                "enabled": true
+            },
+            "tag": "http"
+        }
+    ],
+    "meta": null,
+    "outbounds": [
+        {
+            "protocol": "vless",
+            "settings": {
+                "vnext": [
+                    {
+                        "address": "45.12.136.142",
+                        "port": 13514,
+                        "users": [
+                            {
+                                "encryption": "none",
+                                "flow": "",
+                                "id": "0baab39a-b516-43ce-b18e-6951fca2816c"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "streamSettings": {
+                "grpcSettings": {
+                    "authority": "",
+                    "mode": false,
+                    "serviceName": "grpc"
+                },
+                "network": "grpc",
+                "realitySettings": {
+                    "fingerprint": "chrome",
+                    "publicKey": "rCFpiETjGT56jSXWAKwuhyRCjlmM5HRK0WaXfoMOMSM",
+                    "serverName": "bunny.net"
+                },
+                "security": "reality"
+            },
+            "tag": "proxy"
+        },
+        {
+            "protocol": "freedom",
+            "tag": "direct"
+        },
+        {
+            "protocol": "blackhole",
+            "tag": "block"
+        }
+    ],
+    "remarks": "🇱🇹 Литва",
+    "routing": {
+        "domainStrategy": "IPIfNonMatch",
+        "rules": [
+            {
+                "outboundTag": "direct",
+                "protocol": [
+                    "bittorrent"
+                ]
+            },
+            {
+                "ip": [
+                    "0.0.0.0/8",
+                    "10.0.0.0/8",
+                    "100.64.0.0/10",
+                    "127.0.0.0/8",
+                    "169.254.0.0/16",
+                    "172.16.0.0/12",
+                    "192.0.0.0/24",
+                    "192.0.2.0/24",
+                    "192.168.0.0/16",
+                    "198.18.0.0/15",
+                    "198.51.100.0/24",
+                    "203.0.113.0/24",
+                    "224.0.0.0/4",
+                    "240.0.0.0/4",
+                    "255.255.255.255/32",
+                    "::1/128",
+                    "fc00::/7",
+                    "fe80::/10"
+                ],
+                "outboundTag": "direct"
+            },
+            {
+                "domain": [
+                    "full:localhost",
+                    "domain:local",
+                    "domain:localdomain",
+                    "domain:localhost",
+                    "domain:lan",
+                    "domain:home",
+                    "domain:home.arpa",
+                    "domain:internal",
+                    "domain:intranet",
+                    "domain:private",
+                    "domain:corp",
+                    "domain:test",
+                    "domain:example",
+                    "domain:invalid",
+                    "domain:in-addr.arpa",
+                    "domain:ip6.arpa"
+                ],
+                "outboundTag": "direct"
+            },
+            {
+                "domain": [
+                    "domain:sberbank.ru",
+                    "domain:sber.ru",
+                    "domain:sbrf.ru",
+                    "domain:sberbank.com",
+                    "domain:sberpay.ru",
+                    "domain:vtb.ru",
+                    "domain:alfabank.ru",
+                    "domain:alfabank.st",
+                    "domain:tinkoff.ru",
+                    "domain:tbank.ru",
+                    "domain:t-bank.ru",
+                    "domain:gazprombank.ru",
+                    "domain:gpb.ru",
+                    "domain:psbank.ru",
+                    "domain:psb.ru",
+                    "domain:rshb.ru",
+                    "domain:sovcombank.ru",
+                    "domain:raiffeisen.ru",
+                    "domain:gosuslugi.ru",
+                    "domain:nalog.ru",
+                    "domain:nalog.gov.ru",
+                    "domain:cbr.ru",
+                    "domain:mironline.ru",
+                    "domain:nspk.ru",
+                    "domain:wildberries.ru",
+                    "domain:wb.ru",
+                    "domain:wbbasket.ru",
+                    "domain:ozon.ru",
+                    "domain:ozonusercontent.com",
+                    "domain:ozonbank.ru",
+                    "domain:avito.ru",
+                    "domain:avito.st",
+                    "domain:yandex.ru",
+                    "domain:yandex.net",
+                    "domain:yandex.com",
+                    "domain:ya.ru",
+                    "domain:yastatic.net",
+                    "domain:kinopoisk.ru",
+                    "domain:vk.com",
+                    "domain:vk.ru",
+                    "domain:userapi.com",
+                    "domain:vk-cdn.net",
+                    "domain:vkuser.net",
+                    "domain:mail.ru",
+                    "domain:imgsmail.ru",
+                    "domain:mycdn.me",
+                    "domain:ok.ru",
+                    "domain:max.ru",
+                    "domain:oneme.ru",
+                    "domain:2gis.ru",
+                    "domain:2gis.ua",
+                    "domain:2gis.kz",
+                    "domain:2gis.by",
+                    "domain:2gis.com",
+                    "domain:rutube.ru"
+                ],
+                "outboundTag": "direct"
+            }
+        ]
+    }
+}
